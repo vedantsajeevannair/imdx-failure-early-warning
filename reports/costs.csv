@@ -1,0 +1,9 @@
+model,policy,expected_cost_per_job,alert_rate,review_rate,missed_failures
+trivial,always alert,1.5953,1.0,0.0,0
+trivial,never alert,4.0468,0.0,0.0,2716
+logistic_regression,threshold only,1.5964,0.9997,0.0,1
+logistic_regression,threshold + abstain rule,2.0697,0.8044,0.1954,1
+xgboost_tuned,threshold only,1.5953,1.0,0.0,0
+xgboost_tuned,threshold + abstain rule,2.0685,0.8046,0.1954,0
+lightgbm,threshold only,1.5952,0.9999,0.0,0
+lightgbm,threshold + abstain rule,2.0684,0.8045,0.1954,0

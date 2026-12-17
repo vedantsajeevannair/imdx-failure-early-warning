@@ -1,0 +1,11 @@
+model,calibration,auc,brier,log_loss,ece,auc_seen_tenants,auc_unseen_tenants
+trivial (training failure rate),-,0.5,0.1614,0.5036,0.0093,,
+logistic_regression,none,0.5956,0.1582,0.4943,0.0106,0.5989,0.583
+logistic_regression,sigmoid,0.5956,0.1582,0.4942,0.0101,0.5989,0.583
+logistic_regression,isotonic,0.5938,0.1587,0.4986,0.0149,0.5975,0.5797
+xgboost_tuned,none,0.6163,0.1569,0.4901,0.0109,0.6164,0.6159
+xgboost_tuned,sigmoid,0.6163,0.157,0.4903,0.0141,0.6164,0.6159
+xgboost_tuned,isotonic,0.6162,0.1571,0.4911,0.0113,0.6162,0.6164
+lightgbm,none,0.6099,0.1578,0.4925,0.0143,0.6095,0.6121
+lightgbm,sigmoid,0.6099,0.1576,0.4919,0.0123,0.6095,0.6121
+lightgbm,isotonic,0.6072,0.1578,0.4924,0.0098,0.6071,0.6082
