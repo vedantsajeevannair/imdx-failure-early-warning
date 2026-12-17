@@ -4,7 +4,7 @@ When a transfer job starts, predict whether it will fail, using only what is kno
 moment. The output is a calibrated probability, a decision (alert / ok / human review), and the 3
 features that pushed that prediction most. It is served as an HTTP API.
 
-* **Live API:** LIVE_URL_PLACEHOLDER (interactive docs at `/docs`)
+* **Live API:** not deployed. The API runs locally with `make serve` or Docker (interactive docs at `/docs`); see the stand-ins table
 * **Design decisions and answers to Q1-Q6:** [decisions.md](decisions.md)
 * **Full results:** [reports/results.md](reports/results.md)
 * **Drift report on the validation weeks:** [reports/drift_validation_weeks.md](reports/drift_validation_weeks.md)
@@ -121,7 +121,7 @@ reports/            generated results, reliability plot, drift report
 | 5 | Threshold from the 20:2:4 matrix with maths; abstain for unlike-training inputs | Done | decisions.md Q3, Q4, `imdx/decision.py` |
 | 6 | `drift_report.py`: PSI, KS, unseen categories, run on validation weeks | Done | `reports/drift_validation_weeks.md` |
 | 7 | Top 3 reasons from real feature contributions | Done (XGBoost tree SHAP) | `imdx/model.py` |
-| 8 | `/predict`, `/predict/batch` (1,000 rows < 2 s), 422 on bad input, public URL | Done | `api/main.py`, `tests/test_api.py` |
+| 8 | `/predict`, `/predict/batch` (1,000 rows < 2 s), 422 on bad input, public URL | Done, except the public URL (not deployed) | `api/main.py`, `tests/test_api.py` |
 | 9 | `make predict INPUT= OUTPUT=` writing job_id, p_fail, decision | Done | `imdx/predict.py` |
 | - | Fixed seeds, `make run`, Docker, `.env.example`, Makefile | Done | repo root |
 | - | decisions.md Q1-Q6 and AI log | Done | decisions.md |
@@ -136,5 +136,5 @@ reports/            generated results, reliability plot, drift report
 | Calibration method | Sigmoid (Platt), chosen before looking at validation; isotonic reported too | Picking it on validation would leak |
 | Final served model | Trained on Jan-May, calibrated on June (all 60 tenants) | Uses the most recent data; validation numbers come from the stricter Jan-Mar / Apr / May-Jun design |
 | Training range for the abstain rule | Min-max of each numeric column over all training data | Simple, explainable; anything outside was never seen |
-| Hosting | LIVE_HOST_PLACEHOLDER | Free hosting |
-| Docker | DOCKER_PLACEHOLDER | Docker is not installed on the development laptop |
+| Hosting | Not deployed to a public URL. `make serve` and `docker run` start the same API locally. | I chose to submit the code only; `make run` and `make predict` work from a clean clone |
+| Docker | The image is built, started and called (`/health`, `/predict`, a 422 check) by GitHub Actions on every push | Docker is not installed on the development laptop |

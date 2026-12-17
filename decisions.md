@@ -237,7 +237,8 @@ write the drift report; draft the README tables.
 
 **Things I did not run or test** (as the brief asks):
 
-* The Docker image was not built on my laptop (Docker is not installed on it). It was built
-  and run on the deployment server; see the README.
+* The Docker image was not built on my laptop (Docker is not installed on it). GitHub Actions
+  builds it, starts it and calls the API on every push (`.github/workflows/ci.yml`).
+* The API is not deployed to a public URL.
 * `make predict` was tested on a stand-in "future" file I made from June rows shifted by 4 weeks,
   with fake unseen tenants and protocols. The real hidden file has not been seen.
