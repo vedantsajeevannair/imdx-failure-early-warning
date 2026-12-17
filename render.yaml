@@ -1,0 +1,14 @@
+# Render Blueprint: one free web service built from the Dockerfile
+services:
+  - type: web
+    name: imdx-failure-early-warning
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: REVIEW_UNSEEN_TENANTS
+        value: "1"
+      - key: MAX_BATCH
+        value: "5000"
