@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Retrain from a clean clone and run the tests
+        run: |
+          make run
+          make test
+      - name: make predict on a sample of the known-at-start columns
+        run: |
+          .venv/bin/python -c "import pandas as pd; from imdx.config import INPUT_COLUMNS; pd.read_csv('data/train.csv')[INPUT_COLUMNS].tail(500).to_csv('sample.csv', index=False)"
+          make predict INPUT=sample.csv OUTPUT=pred.csv
+          head -3 pred.csv
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image (trains the model inside)
+        run: docker build -t imdx-failure-warning .
+      - name: Run the container and call the API
+        run: |
+          docker run -d -p 8000:8000 --name api imdx-failure-warning
+          for i in $(seq 1 30); do curl -sf localhost:8000/health && break; sleep 2; done
+          curl -sf -X POST localhost:8000/predict -H 'Content-Type: application/json' -d @tests/sample_job.json
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST localhost:8000/predict -H 'Content-Type: application/json' -d '{"job_id":"x"}')" = "422"
