@@ -137,4 +137,5 @@ reports/            generated results, reliability plot, drift report
 | Final served model | Trained on Jan-May, calibrated on June (all 60 tenants) | Uses the most recent data; validation numbers come from the stricter Jan-Mar / Apr / May-Jun design |
 | Training range for the abstain rule | Min-max of each numeric column over all training data | Simple, explainable; anything outside was never seen |
 | Hosting | Not deployed to a public URL. `make serve` and `docker run` start the same API locally. | I chose to submit the code only; `make run` and `make predict` work from a clean clone |
+| Reproducibility across machines | Seeds are fixed, so `make run` gives identical numbers on the same machine. Across operating systems the model can differ slightly: one test job scored 0.6126 on macOS and 0.6226 in the Linux CI build | XGBoost's floating-point results depend on the CPU and library build |
 | Docker | The image is built, started and called (`/health`, `/predict`, a 422 check) by GitHub Actions on every push | Docker is not installed on the development laptop |
